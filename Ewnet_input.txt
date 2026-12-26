@@ -1,0 +1,41 @@
+ewnet TruthCheck open
+  :: Ewnet comprehensive valid program covering all language constructs
+  :: Types: whole (int), deci (decimal), text (string), truth (boolean)
+  claim scores : whole[3].
+  claim bonus : whole <- 2.
+  claim idx : whole <- 0.
+  claim total : whole <- 0.
+  claim remainder : whole.
+  claim avg : deci <- 0.0.
+  claim passed : truth <- myth.
+  claim label : text <- "Result:".
+
+  :: Standalone statement block initializing the 1D array
+  open
+    claim offset : whole <- -1.
+    scores[0] <- 60 + offset.
+    scores[1] <- 75.
+    scores[2] <- 80 - bonus.
+  seal
+
+  :: While loop reading bonus adjustment from input and accumulating total
+  hold (idx < 3) open
+    hear bonus.
+    scores[idx] <- scores[idx] + bonus.
+    total <- total + scores[idx].
+    idx <- idx + 1.
+  seal
+
+  :: Arithmetic operators (+, -, *, /, %), unary -, and parentheses
+  remainder <- total % 3.
+  avg <- ((total * 1.0) - (0.0)) / 3.0.
+
+  :: Relational (==, !=, <, >, <=, >=) and logical (&&, ||, !) operators
+  verify ((avg >= 60.0 && total > 0 && !(total == 0)) || (avg <= 100.0 && remainder != 2 && passed)) open
+    passed <- fact.
+    speak label, "Pass", avg, "rem:", remainder, "ok:", passed.
+  seal otherwise open
+    passed <- myth.
+    speak label, "Retry", avg, "rem:", remainder, "ok:", passed.
+  seal
+seal
