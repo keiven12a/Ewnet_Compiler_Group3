@@ -1,0 +1,6 @@
+ewnet ErrorDemo open
+  :: Test file with exactly one lexical error and one syntax error
+  claim x : whole <- 10@.
+  claim y : whole <- .
+  speak x, y.
+seal
