@@ -1,0 +1,8 @@
+﻿=== Ewnet_input.txt (inputs: 1, 2, 3) ===
+Parsing successful
+Result: Pass 72.6667 rem: 2 ok: fact
+
+=== Ewnet_error.txt ===
+Lexical Error (line 3): illegal character '@'
+Syntax Error (line 4): syntax error (near '.')
+Compilation failed: 1 lexical error(s), 1 syntax error(s).
