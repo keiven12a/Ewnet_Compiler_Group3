@@ -1,0 +1,59 @@
+
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build Ewnet Compiler",
+      "type": "shell",
+      "command": "C:\\msys64\\usr\\bin\\bison.exe",
+      "args": [
+        "-d",
+        "Ewnet_parser.y"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "group": "build"
+    },
+    {
+      "label": "Generate Ewnet Scanner",
+      "type": "shell",
+      "command": "C:\\msys64\\usr\\bin\\flex.exe",
+      "args": [
+        "Ewnet_scanner.l"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Compile Ewnet",
+      "type": "shell",
+      "command": "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+      "args": [
+        "-Wall",
+        "-Wextra",
+        "Ewnet_parser.tab.c",
+        "lex.yy.c",
+        "-o",
+        "ewnet_compiler.exe",
+        "-lm"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "dependsOn": [
+        "Build Ewnet Compiler",
+        "Generate Ewnet Scanner"
+      ],
+      "dependsOrder": "sequence",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}
