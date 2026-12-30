@@ -802,7 +802,7 @@ static AstNode *make_un(OpKind op, AstNode *a, int line) {
 %left  LT GT LE GE
 %left  PLUS MINUS
 %left  STAR SLASH MOD
-%right NOT UMINUS
+%precedence NOT UMINUS
 
 /* Non-terminal semantic value types */
 %type <node> program block stmt decl_stmt assign_stmt if_stmt else_opt while_stmt io_stmt lvalue expr
@@ -843,7 +843,7 @@ stmt_list
       {
           $$ = ast_list_append($1, $2);
       }
-    | /* empty */
+    | %empty
       {
           $$ = ast_list_new();
       }
@@ -942,7 +942,7 @@ if_stmt
 
 else_opt
     : KW_OTHERWISE block { $$ = $2; }
-    | /* empty */        { $$ = NULL; }
+    | %empty             { $$ = NULL; }
     ;
 
 while_stmt
