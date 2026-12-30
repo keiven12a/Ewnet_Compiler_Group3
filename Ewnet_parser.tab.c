@@ -1005,24 +1005,6 @@ typedef int yytype_uint16;
 #  endif
 #  define YYPTRDIFF_T ptrdiff_t
 #  define YYPTRDIFF_MAXIMUM PTRDIFF_MAX
-# elif defined _MSC_VER
-   /* MSVC defines neither __PTRDIFF_MAX__ nor PTRDIFF_MAX -- the latter lives
-      in <stdint.h>, which is included above only for C99 and later, and MSVC
-      reports __STDC_VERSION__ only under /std:c11 or later.  ptrdiff_t is 64
-      bits on 64-bit Windows, so the 'long' fallback below would truncate it
-      and every x64 build would warn C4244.  <stddef.h> is enough here;
-      reaching for <stdint.h> instead would redefine the integer limits a
-      generated flex scanner declares when both files meet in one translation
-      unit.  */
-#  ifndef ptrdiff_t
-#   include <stddef.h> /* INFRINGES ON USER NAME SPACE */
-#  endif
-#  define YYPTRDIFF_T ptrdiff_t
-#  ifdef _WIN64
-#   define YYPTRDIFF_MAXIMUM LLONG_MAX
-#  else
-#   define YYPTRDIFF_MAXIMUM INT_MAX
-#  endif
 # else
 #  define YYPTRDIFF_T long
 #  define YYPTRDIFF_MAXIMUM LONG_MAX
@@ -1325,7 +1307,7 @@ static const yytype_int8 yytranslate[] =
 /* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
 static const yytype_int16 yyrline[] =
 {
-       0,   822,   822,   833,   842,   847,   853,   854,   855,   856,
+       0,   822,   822,   833,   842,   846,   853,   854,   855,   856,
      857,   858,   859,   867,   874,   882,   893,   894,   895,   896,
      900,   910,   916,   926,   934,   944,   945,   949,   956,   965,
      971,   980,   984,   992,   993,   994,   995,   996,   997,   998,
@@ -1728,85 +1710,85 @@ yydestruct (const char *yymsg,
     case YYSYMBOL_ID: /* ID  */
 #line 813 "Ewnet_parser.y"
             { free(((*yyvaluep).sval)); }
-#line 1732 "Ewnet_parser.tab.c"
+#line 1714 "Ewnet_parser.tab.c"
         break;
 
     case YYSYMBOL_TEXT_LIT: /* TEXT_LIT  */
 #line 813 "Ewnet_parser.y"
             { free(((*yyvaluep).sval)); }
-#line 1738 "Ewnet_parser.tab.c"
+#line 1720 "Ewnet_parser.tab.c"
         break;
 
     case YYSYMBOL_block: /* block  */
 #line 814 "Ewnet_parser.y"
             { ast_free(((*yyvaluep).node)); }
-#line 1744 "Ewnet_parser.tab.c"
+#line 1726 "Ewnet_parser.tab.c"
         break;
 
     case YYSYMBOL_stmt_list: /* stmt_list  */
 #line 815 "Ewnet_parser.y"
             { ast_list_free(((*yyvaluep).list)); }
-#line 1750 "Ewnet_parser.tab.c"
+#line 1732 "Ewnet_parser.tab.c"
         break;
 
     case YYSYMBOL_stmt: /* stmt  */
 #line 814 "Ewnet_parser.y"
             { ast_free(((*yyvaluep).node)); }
-#line 1756 "Ewnet_parser.tab.c"
+#line 1738 "Ewnet_parser.tab.c"
         break;
 
     case YYSYMBOL_decl_stmt: /* decl_stmt  */
 #line 814 "Ewnet_parser.y"
             { ast_free(((*yyvaluep).node)); }
-#line 1762 "Ewnet_parser.tab.c"
+#line 1744 "Ewnet_parser.tab.c"
         break;
 
     case YYSYMBOL_assign_stmt: /* assign_stmt  */
 #line 814 "Ewnet_parser.y"
             { ast_free(((*yyvaluep).node)); }
-#line 1768 "Ewnet_parser.tab.c"
+#line 1750 "Ewnet_parser.tab.c"
         break;
 
     case YYSYMBOL_lvalue: /* lvalue  */
 #line 814 "Ewnet_parser.y"
             { ast_free(((*yyvaluep).node)); }
-#line 1774 "Ewnet_parser.tab.c"
+#line 1756 "Ewnet_parser.tab.c"
         break;
 
     case YYSYMBOL_if_stmt: /* if_stmt  */
 #line 814 "Ewnet_parser.y"
             { ast_free(((*yyvaluep).node)); }
-#line 1780 "Ewnet_parser.tab.c"
+#line 1762 "Ewnet_parser.tab.c"
         break;
 
     case YYSYMBOL_else_opt: /* else_opt  */
 #line 814 "Ewnet_parser.y"
             { ast_free(((*yyvaluep).node)); }
-#line 1786 "Ewnet_parser.tab.c"
+#line 1768 "Ewnet_parser.tab.c"
         break;
 
     case YYSYMBOL_while_stmt: /* while_stmt  */
 #line 814 "Ewnet_parser.y"
             { ast_free(((*yyvaluep).node)); }
-#line 1792 "Ewnet_parser.tab.c"
+#line 1774 "Ewnet_parser.tab.c"
         break;
 
     case YYSYMBOL_io_stmt: /* io_stmt  */
 #line 814 "Ewnet_parser.y"
             { ast_free(((*yyvaluep).node)); }
-#line 1798 "Ewnet_parser.tab.c"
+#line 1780 "Ewnet_parser.tab.c"
         break;
 
     case YYSYMBOL_expr_list: /* expr_list  */
 #line 815 "Ewnet_parser.y"
             { ast_list_free(((*yyvaluep).list)); }
-#line 1804 "Ewnet_parser.tab.c"
+#line 1786 "Ewnet_parser.tab.c"
         break;
 
     case YYSYMBOL_expr: /* expr  */
 #line 814 "Ewnet_parser.y"
             { ast_free(((*yyvaluep).node)); }
-#line 1810 "Ewnet_parser.tab.c"
+#line 1792 "Ewnet_parser.tab.c"
         break;
 
       default:
@@ -2082,7 +2064,7 @@ yyreduce:
           root_program = p;
           (yyval.node) = p;
       }
-#line 2086 "Ewnet_parser.tab.c"
+#line 2068 "Ewnet_parser.tab.c"
     break;
 
   case 3: /* block: KW_OPEN stmt_list KW_SEAL  */
@@ -2092,7 +2074,7 @@ yyreduce:
           b->items = (yyvsp[-1].list);
           (yyval.node) = b;
       }
-#line 2096 "Ewnet_parser.tab.c"
+#line 2078 "Ewnet_parser.tab.c"
     break;
 
   case 4: /* stmt_list: stmt_list stmt  */
@@ -2100,7 +2082,7 @@ yyreduce:
       {
           (yyval.list) = ast_list_append((yyvsp[-1].list), (yyvsp[0].node));
       }
-#line 2104 "Ewnet_parser.tab.c"
+#line 2086 "Ewnet_parser.tab.c"
     break;
 
   case 5: /* stmt_list: %empty  */
@@ -2108,43 +2090,43 @@ yyreduce:
       {
           (yyval.list) = ast_list_new();
       }
-#line 2112 "Ewnet_parser.tab.c"
+#line 2094 "Ewnet_parser.tab.c"
     break;
 
   case 6: /* stmt: decl_stmt  */
 #line 853 "Ewnet_parser.y"
                   { (yyval.node) = (yyvsp[0].node); }
-#line 2118 "Ewnet_parser.tab.c"
+#line 2100 "Ewnet_parser.tab.c"
     break;
 
   case 7: /* stmt: assign_stmt  */
 #line 854 "Ewnet_parser.y"
                   { (yyval.node) = (yyvsp[0].node); }
-#line 2124 "Ewnet_parser.tab.c"
+#line 2106 "Ewnet_parser.tab.c"
     break;
 
   case 8: /* stmt: if_stmt  */
 #line 855 "Ewnet_parser.y"
                   { (yyval.node) = (yyvsp[0].node); }
-#line 2130 "Ewnet_parser.tab.c"
+#line 2112 "Ewnet_parser.tab.c"
     break;
 
   case 9: /* stmt: while_stmt  */
 #line 856 "Ewnet_parser.y"
                   { (yyval.node) = (yyvsp[0].node); }
-#line 2136 "Ewnet_parser.tab.c"
+#line 2118 "Ewnet_parser.tab.c"
     break;
 
   case 10: /* stmt: io_stmt  */
 #line 857 "Ewnet_parser.y"
                   { (yyval.node) = (yyvsp[0].node); }
-#line 2142 "Ewnet_parser.tab.c"
+#line 2124 "Ewnet_parser.tab.c"
     break;
 
   case 11: /* stmt: block  */
 #line 858 "Ewnet_parser.y"
                   { (yyval.node) = (yyvsp[0].node); }
-#line 2148 "Ewnet_parser.tab.c"
+#line 2130 "Ewnet_parser.tab.c"
     break;
 
   case 12: /* stmt: error DOT  */
@@ -2153,7 +2135,7 @@ yyreduce:
           yyerrok;
           (yyval.node) = NULL;
       }
-#line 2157 "Ewnet_parser.tab.c"
+#line 2139 "Ewnet_parser.tab.c"
     break;
 
   case 13: /* decl_stmt: KW_CLAIM ID COLON type DOT  */
@@ -2164,7 +2146,7 @@ yyreduce:
           d->dtype = (EwnetType)(yyvsp[-1].tval);
           (yyval.node) = d;
       }
-#line 2168 "Ewnet_parser.tab.c"
+#line 2150 "Ewnet_parser.tab.c"
     break;
 
   case 14: /* decl_stmt: KW_CLAIM ID COLON type ASSIGN expr DOT  */
@@ -2176,7 +2158,7 @@ yyreduce:
           d->a = (yyvsp[-1].node);
           (yyval.node) = d;
       }
-#line 2180 "Ewnet_parser.tab.c"
+#line 2162 "Ewnet_parser.tab.c"
     break;
 
   case 15: /* decl_stmt: KW_CLAIM ID COLON type LBRACK INT_LIT RBRACK DOT  */
@@ -2188,31 +2170,31 @@ yyreduce:
           d->ival = (yyvsp[-2].ival);
           (yyval.node) = d;
       }
-#line 2192 "Ewnet_parser.tab.c"
+#line 2174 "Ewnet_parser.tab.c"
     break;
 
   case 16: /* type: KW_WHOLE  */
 #line 893 "Ewnet_parser.y"
                { (yyval.tval) = TYPE_WHOLE; }
-#line 2198 "Ewnet_parser.tab.c"
+#line 2180 "Ewnet_parser.tab.c"
     break;
 
   case 17: /* type: KW_DECI  */
 #line 894 "Ewnet_parser.y"
                { (yyval.tval) = TYPE_DECI; }
-#line 2204 "Ewnet_parser.tab.c"
+#line 2186 "Ewnet_parser.tab.c"
     break;
 
   case 18: /* type: KW_TEXT  */
 #line 895 "Ewnet_parser.y"
                { (yyval.tval) = TYPE_TEXT; }
-#line 2210 "Ewnet_parser.tab.c"
+#line 2192 "Ewnet_parser.tab.c"
     break;
 
   case 19: /* type: KW_TRUTH  */
 #line 896 "Ewnet_parser.y"
                { (yyval.tval) = TYPE_TRUTH; }
-#line 2216 "Ewnet_parser.tab.c"
+#line 2198 "Ewnet_parser.tab.c"
     break;
 
   case 20: /* assign_stmt: lvalue ASSIGN expr DOT  */
@@ -2223,7 +2205,7 @@ yyreduce:
           a->b = (yyvsp[-1].node);
           (yyval.node) = a;
       }
-#line 2227 "Ewnet_parser.tab.c"
+#line 2209 "Ewnet_parser.tab.c"
     break;
 
   case 21: /* lvalue: ID  */
@@ -2233,7 +2215,7 @@ yyreduce:
           lv->name = (yyvsp[0].sval);
           (yyval.node) = lv;
       }
-#line 2237 "Ewnet_parser.tab.c"
+#line 2219 "Ewnet_parser.tab.c"
     break;
 
   case 22: /* lvalue: ID LBRACK expr RBRACK  */
@@ -2244,7 +2226,7 @@ yyreduce:
           lv->a = (yyvsp[-1].node);
           (yyval.node) = lv;
       }
-#line 2248 "Ewnet_parser.tab.c"
+#line 2230 "Ewnet_parser.tab.c"
     break;
 
   case 23: /* if_stmt: KW_VERIFY LPAREN expr RPAREN block else_opt  */
@@ -2256,7 +2238,7 @@ yyreduce:
           i->c = (yyvsp[0].node);
           (yyval.node) = i;
       }
-#line 2260 "Ewnet_parser.tab.c"
+#line 2242 "Ewnet_parser.tab.c"
     break;
 
   case 24: /* if_stmt: KW_VERIFY LPAREN error RPAREN block else_opt  */
@@ -2267,19 +2249,19 @@ yyreduce:
           ast_free((yyvsp[0].node));
           (yyval.node) = NULL;
       }
-#line 2271 "Ewnet_parser.tab.c"
+#line 2253 "Ewnet_parser.tab.c"
     break;
 
   case 25: /* else_opt: KW_OTHERWISE block  */
 #line 944 "Ewnet_parser.y"
                          { (yyval.node) = (yyvsp[0].node); }
-#line 2277 "Ewnet_parser.tab.c"
+#line 2259 "Ewnet_parser.tab.c"
     break;
 
   case 26: /* else_opt: %empty  */
 #line 945 "Ewnet_parser.y"
                          { (yyval.node) = NULL; }
-#line 2283 "Ewnet_parser.tab.c"
+#line 2265 "Ewnet_parser.tab.c"
     break;
 
   case 27: /* while_stmt: KW_HOLD LPAREN expr RPAREN block  */
@@ -2290,7 +2272,7 @@ yyreduce:
           w->b = (yyvsp[0].node);
           (yyval.node) = w;
       }
-#line 2294 "Ewnet_parser.tab.c"
+#line 2276 "Ewnet_parser.tab.c"
     break;
 
   case 28: /* while_stmt: KW_HOLD LPAREN error RPAREN block  */
@@ -2300,7 +2282,7 @@ yyreduce:
           ast_free((yyvsp[0].node));
           (yyval.node) = NULL;
       }
-#line 2304 "Ewnet_parser.tab.c"
+#line 2286 "Ewnet_parser.tab.c"
     break;
 
   case 29: /* io_stmt: KW_HEAR lvalue DOT  */
@@ -2310,7 +2292,7 @@ yyreduce:
           h->a = (yyvsp[-1].node);
           (yyval.node) = h;
       }
-#line 2314 "Ewnet_parser.tab.c"
+#line 2296 "Ewnet_parser.tab.c"
     break;
 
   case 30: /* io_stmt: KW_SPEAK expr_list DOT  */
@@ -2320,7 +2302,7 @@ yyreduce:
           s->items = (yyvsp[-1].list);
           (yyval.node) = s;
       }
-#line 2324 "Ewnet_parser.tab.c"
+#line 2306 "Ewnet_parser.tab.c"
     break;
 
   case 31: /* expr_list: expr_list COMMA expr  */
@@ -2328,7 +2310,7 @@ yyreduce:
       {
           (yyval.list) = ast_list_append((yyvsp[-2].list), (yyvsp[0].node));
       }
-#line 2332 "Ewnet_parser.tab.c"
+#line 2314 "Ewnet_parser.tab.c"
     break;
 
   case 32: /* expr_list: expr  */
@@ -2337,97 +2319,97 @@ yyreduce:
           AstList *l = ast_list_new();
           (yyval.list) = ast_list_append(l, (yyvsp[0].node));
       }
-#line 2341 "Ewnet_parser.tab.c"
+#line 2323 "Ewnet_parser.tab.c"
     break;
 
   case 33: /* expr: expr OR expr  */
 #line 992 "Ewnet_parser.y"
                                 { (yyval.node) = make_bin(OP_OR,    (yyvsp[-2].node), (yyvsp[0].node), yylineno); }
-#line 2347 "Ewnet_parser.tab.c"
+#line 2329 "Ewnet_parser.tab.c"
     break;
 
   case 34: /* expr: expr AND expr  */
 #line 993 "Ewnet_parser.y"
                                 { (yyval.node) = make_bin(OP_AND,   (yyvsp[-2].node), (yyvsp[0].node), yylineno); }
-#line 2353 "Ewnet_parser.tab.c"
+#line 2335 "Ewnet_parser.tab.c"
     break;
 
   case 35: /* expr: expr EQ expr  */
 #line 994 "Ewnet_parser.y"
                                 { (yyval.node) = make_bin(OP_EQ,    (yyvsp[-2].node), (yyvsp[0].node), yylineno); }
-#line 2359 "Ewnet_parser.tab.c"
+#line 2341 "Ewnet_parser.tab.c"
     break;
 
   case 36: /* expr: expr NEQ expr  */
 #line 995 "Ewnet_parser.y"
                                 { (yyval.node) = make_bin(OP_NEQ,   (yyvsp[-2].node), (yyvsp[0].node), yylineno); }
-#line 2365 "Ewnet_parser.tab.c"
+#line 2347 "Ewnet_parser.tab.c"
     break;
 
   case 37: /* expr: expr LT expr  */
 #line 996 "Ewnet_parser.y"
                                 { (yyval.node) = make_bin(OP_LT,    (yyvsp[-2].node), (yyvsp[0].node), yylineno); }
-#line 2371 "Ewnet_parser.tab.c"
+#line 2353 "Ewnet_parser.tab.c"
     break;
 
   case 38: /* expr: expr GT expr  */
 #line 997 "Ewnet_parser.y"
                                 { (yyval.node) = make_bin(OP_GT,    (yyvsp[-2].node), (yyvsp[0].node), yylineno); }
-#line 2377 "Ewnet_parser.tab.c"
+#line 2359 "Ewnet_parser.tab.c"
     break;
 
   case 39: /* expr: expr LE expr  */
 #line 998 "Ewnet_parser.y"
                                 { (yyval.node) = make_bin(OP_LE,    (yyvsp[-2].node), (yyvsp[0].node), yylineno); }
-#line 2383 "Ewnet_parser.tab.c"
+#line 2365 "Ewnet_parser.tab.c"
     break;
 
   case 40: /* expr: expr GE expr  */
 #line 999 "Ewnet_parser.y"
                                 { (yyval.node) = make_bin(OP_GE,    (yyvsp[-2].node), (yyvsp[0].node), yylineno); }
-#line 2389 "Ewnet_parser.tab.c"
+#line 2371 "Ewnet_parser.tab.c"
     break;
 
   case 41: /* expr: expr PLUS expr  */
 #line 1000 "Ewnet_parser.y"
                                 { (yyval.node) = make_bin(OP_PLUS,  (yyvsp[-2].node), (yyvsp[0].node), yylineno); }
-#line 2395 "Ewnet_parser.tab.c"
+#line 2377 "Ewnet_parser.tab.c"
     break;
 
   case 42: /* expr: expr MINUS expr  */
 #line 1001 "Ewnet_parser.y"
                                 { (yyval.node) = make_bin(OP_MINUS, (yyvsp[-2].node), (yyvsp[0].node), yylineno); }
-#line 2401 "Ewnet_parser.tab.c"
+#line 2383 "Ewnet_parser.tab.c"
     break;
 
   case 43: /* expr: expr STAR expr  */
 #line 1002 "Ewnet_parser.y"
                                 { (yyval.node) = make_bin(OP_STAR,  (yyvsp[-2].node), (yyvsp[0].node), yylineno); }
-#line 2407 "Ewnet_parser.tab.c"
+#line 2389 "Ewnet_parser.tab.c"
     break;
 
   case 44: /* expr: expr SLASH expr  */
 #line 1003 "Ewnet_parser.y"
                                 { (yyval.node) = make_bin(OP_SLASH, (yyvsp[-2].node), (yyvsp[0].node), yylineno); }
-#line 2413 "Ewnet_parser.tab.c"
+#line 2395 "Ewnet_parser.tab.c"
     break;
 
   case 45: /* expr: expr MOD expr  */
 #line 1004 "Ewnet_parser.y"
                                 { (yyval.node) = make_bin(OP_MOD,   (yyvsp[-2].node), (yyvsp[0].node), yylineno); }
-#line 2419 "Ewnet_parser.tab.c"
+#line 2401 "Ewnet_parser.tab.c"
     break;
 
   case 46: /* expr: NOT expr  */
 #line 1005 "Ewnet_parser.y"
                                 { (yyval.node) = make_un(OP_NOT,    (yyvsp[0].node),     yylineno); }
-#line 2425 "Ewnet_parser.tab.c"
+#line 2407 "Ewnet_parser.tab.c"
     break;
 
   case 47: /* expr: MINUS expr  */
 #line 1006 "Ewnet_parser.y"
                                 { (yyval.node) = make_un(OP_NEG,    (yyvsp[0].node),     yylineno); }
-#line 2431 "Ewnet_parser.tab.c"
+#line 2413 "Ewnet_parser.tab.c"
     break;
 
   case 48: /* expr: INT_LIT  */
@@ -2437,7 +2419,7 @@ yyreduce:
           n->ival = (yyvsp[0].ival);
           (yyval.node) = n;
       }
-#line 2441 "Ewnet_parser.tab.c"
+#line 2423 "Ewnet_parser.tab.c"
     break;
 
   case 49: /* expr: DECI_LIT  */
@@ -2447,7 +2429,7 @@ yyreduce:
           n->dval = (yyvsp[0].dval);
           (yyval.node) = n;
       }
-#line 2451 "Ewnet_parser.tab.c"
+#line 2433 "Ewnet_parser.tab.c"
     break;
 
   case 50: /* expr: TEXT_LIT  */
@@ -2457,7 +2439,7 @@ yyreduce:
           n->name = (yyvsp[0].sval);
           (yyval.node) = n;
       }
-#line 2461 "Ewnet_parser.tab.c"
+#line 2443 "Ewnet_parser.tab.c"
     break;
 
   case 51: /* expr: KW_FACT  */
@@ -2467,7 +2449,7 @@ yyreduce:
           n->bval = 1;
           (yyval.node) = n;
       }
-#line 2471 "Ewnet_parser.tab.c"
+#line 2453 "Ewnet_parser.tab.c"
     break;
 
   case 52: /* expr: KW_MYTH  */
@@ -2477,23 +2459,23 @@ yyreduce:
           n->bval = 0;
           (yyval.node) = n;
       }
-#line 2481 "Ewnet_parser.tab.c"
+#line 2463 "Ewnet_parser.tab.c"
     break;
 
   case 53: /* expr: lvalue  */
 #line 1037 "Ewnet_parser.y"
                                 { (yyval.node) = (yyvsp[0].node); }
-#line 2487 "Ewnet_parser.tab.c"
+#line 2469 "Ewnet_parser.tab.c"
     break;
 
   case 54: /* expr: LPAREN expr RPAREN  */
 #line 1038 "Ewnet_parser.y"
                                 { (yyval.node) = (yyvsp[-1].node); }
-#line 2493 "Ewnet_parser.tab.c"
+#line 2475 "Ewnet_parser.tab.c"
     break;
 
 
-#line 2497 "Ewnet_parser.tab.c"
+#line 2479 "Ewnet_parser.tab.c"
 
       default: break;
     }
